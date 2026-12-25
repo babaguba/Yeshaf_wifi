@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YESHAF WIFI | Monthly Subscription</title>
+<meta name="description" content="YESHAF WIFI monthly internet subscription portal">
+<style>
+:root{--navy:#10243a;--green:#087b55;--mint:#e9f7f0;--ink:#17212b;--muted:#667482;--line:#e3e9ee;--bg:#f5f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 18px}header .wrap,main{max-width:980px;margin:auto}
+.brand{font-size:22px;font-weight:800;letter-spacing:.8px}.tag{font-size:12px;color:#c9d6e2;margin-top:5px}
+main{padding:28px 16px 60px}.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;box-shadow:0 8px 28px #10243a0a}
+.pill{display:inline-block;background:var(--mint);color:var(--green);padding:7px 12px;border-radius:30px;font-size:12px;font-weight:bold}
+h1{font-size:30px;margin:16px 0 8px}.price{font-size:42px;font-weight:800;color:var(--green);margin:10px 0}.sub{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.card h2{font-size:18px;margin:0 0 12px}
+ul{padding-left:20px;line-height:1.9;color:#42515e}
+button,.btn{border:0;border-radius:10px;padding:13px 18px;background:var(--green);color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eaf0f4;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.notice{background:#fff8e7;border:1px solid #f1dfb3;padding:13px;border-radius:10px;color:#654d18;font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}input{width:100%;padding:12px;border:1px solid #cfd9e1;border-radius:9px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+#result{display:none;margin-top:14px;padding:14px;border-radius:10px;background:var(--mint);color:#075b40;line-height:1.5}
+.admin{border-top:1px dashed var(--line);margin-top:24px;padding-top:18px}
+@media(max-width:560px){h1{font-size:25px}.price{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">YESHAF WIFI</div><div class="tag">Simple monthly internet subscription</div></div></header>
+<main>
+<section class="hero">
+<span class="pill">MONTHLY SUBSCRIPTION</span>
+<h1>Stay connected with YESHAF</h1>
+<div class="price">₦3,000</div>
+<p class="sub">30 days of internet access · One subscriber · One registered device</p>
+<button onclick="document.getElementById('subscribe').scrollIntoView({behavior:'smooth'})">Subscribe now</button>
+</section>
+<div class="grid">
+<section class="card" id="subscribe">
+<h2>Start your subscription</h2>
+<p class="sub">Enter your details to prepare your subscription request.</p>
+<label for="fullname">Full name</label><input id="fullname" autocomplete="name" placeholder="Your full name">
+<label for="phone">Phone number</label><input id="phone" inputmode="tel" placeholder="080XXXXXXXX">
+<label for="email">Email (optional)</label><input id="email" type="email" placeholder="you@example.com">
+<div style="height:14px"></div>
+<button class="btn" onclick="prepareRequest()">Continue to payment</button>
+<div id="result"></div>
+<p class="note">Payment is not enabled on this starter website. A verified payment gateway must be connected before customers can pay and receive live access codes.</p>
+</section>
+<section class="card">
+<h2>Subscription rules</h2>
+<ul>
+<li>Price: ₦3,000 per 30-day subscription.</li>
+<li>One active registered device per subscription.</li>
+<li>Access expires 30 days after confirmed payment.</li>
+<li>Expired, unpaid or suspended accounts must be blocked by the hotspot controller.</li>
+<li>Contact the administrator for renewal or an authorised device change.</li>
+</ul>
+<div class="notice"><strong>Important:</strong> A website by itself cannot disconnect unpaid devices or prevent password sharing. This requires compatible hotspot/router access control connected to the payment system.</div>
+</section>
+</div>
+<section class="card admin">
+<h2>Administrator setup checklist</h2>
+<ul>
+<li>Connect a payment provider (for example, Paystack) using a secure server-side integration.</li>
+<li>Verify payments through signed webhooks before activating any subscription.</li>
+<li>Connect a compatible hotspot controller to create, bind and expire customer credentials.</li>
+<li>Provide an admin login, subscriber list, payment records, suspend/revoke controls and renewal reporting.</li>
+</ul>
+<p class="note">This page is a free visual starter/prototype. It does not collect payments, store customer records, generate working router credentials, or control your ZTE MF296S.</p>
+</section>
+</main>
+<footer>© YESHAF WIFI · Monthly internet subscription</footer>
+<script>
+function prepareRequest(){
+ const name=document.getElementById('fullname').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const out=document.getElementById('result');
+ if(!name||!phone){out.style.display='block';out.textContent='Please enter your name and phone number.';return;}
+ out.style.display='block';
+ out.innerHTML='<strong>Subscription request prepared.</strong><br>Name: '+escapeHtml(name)+'<br>Phone: '+escapeHtml(phone)+(email?'<br>Email: '+escapeHtml(email):'')+'<br><br>Next step: the site owner must connect a verified payment gateway before accepting payment. No payment has been made and no Wi-Fi code has been issued.';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
